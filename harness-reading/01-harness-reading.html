@@ -1,0 +1,118 @@
+<!-- 티스토리 제목: 하네스 엔지니어링이란? AI 모델보다 일하는 환경이 중요한 이유 -->
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p data-ke-size="size16" style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">하네스 엔지니어링 독서 및 실습기  ·  01 / 04</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">지난주 하네스 엔지니어링에 관한 책을 한 권 읽었다. 분명 처음부터 끝까지 읽었는데, 막상 읽고 난 내용을 정리하려고 하니 머릿속에 남아 있는 것이 별로 없었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모두의연구소 AI 에이전트 3기 과정에서도 하네스에 대해 배웠고, 실제 프로젝트에도 적용해 보았는데 여전히 명확하게 설명하기 어려웠다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">그래서 이번에는 책의 목차를 다시 살펴보면서 내가 배운 내용과 실제 경험을 연결해 정리해 보려고 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스 엔지니어링(Harness Engineering)이란?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">현재 내가 이해한 하네스 엔지니어링은 <strong style="font-weight:750;">AI 모델이 실제 작업을 안정적으로 수행할 수 있도록 모델 주변의 실행 환경을 설계하고 관리하는 것</strong>이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI 모델 자체의 성능을 개선하는 것과는 다른 접근이다. 모델이 어떤 행동을 할 수 있는지, 어떤 정보를 참고해야 하는지, 어떤 도구를 사용할 수 있는지, 작업이 제대로 수행되었는지 등을 관리하는 구조를 만드는 것이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">처음에는 하네스가 에이전트에게 역할과 권한을 부여하고 팀을 구성하는 것이라고 생각했다. 하지만 그것만으로 하네스 전체를 설명할 수는 없었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">왜 좋은 AI 모델을 사용하더라도 문제가 발생할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI를 활용해 프로그램을 개발하다 보면 여러 가지 문제가 발생할 수 있다.</p>
+<ul style="padding-left:1.6em;line-height:1.9;margin:0 0 1.25em;">
+<li style="margin:.35em 0;word-break:keep-all;">기존에 작성한 코드를 불필요하게 수정한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">처음에 전달했던 요구사항을 잊어버린다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">동일한 오류를 반복해서 발생시킨다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">테스트하지 않은 기능을 완료했다고 판단한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">작은 작업에 지나치게 많은 토큰을 사용한다.</li>
+</ul>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이러한 문제가 발생하면 더 좋은 모델을 사용해야 하는 것이 아닐까 생각할 수 있다. 물론 모델의 성능도 중요하다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하지만 모델이 참고해야 할 정보가 제대로 전달되지 않거나, 수정할 수 있는 범위가 정해져 있지 않거나, 결과를 검증하는 절차가 없다면 모델을 변경하는 것만으로 모든 문제가 해결되지는 않을 것이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 첫 번째 챕터에서는 이러한 문제를 모델 주변의 구조와 연결해서 살펴보도록 구성되어 있었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">모델과 하네스는 어떻게 다를까?</h2>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">구분</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">AI 모델</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">정보를 이해하고 다음 행동을 판단한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">도구(Tool)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">파일을 읽거나 수정하고 명령을 실행한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">컨텍스트(Context)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">모델이 판단할 때 참고할 정보를 제공한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">가드레일(Guardrail)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">허용되는 행동과 금지되는 행동을 제한한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">평가(Evaluation)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업 결과가 요구사항에 맞는지 확인한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">하네스(Harness)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">이러한 요소들을 연결하고 실행 과정을 관리한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 AI에게 프로그램의 오류를 수정해 달라고 요청했다고 가정해 보자. AI는 오류의 원인을 분석하고 어떤 코드를 수정해야 할지 판단한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">그러나 실제로 파일을 읽고 수정하는 기능은 도구를 통해 실행된다. 수정 이후에는 테스트를 실행하고, 테스트 결과가 잘못되었다면 다시 원인을 분석할 수 있어야 한다.</p>
+<figure style="margin:1.5em 0;text-align:center;"><img alt="하네스가 관리하는 에이전트 루프: 모델은 판단하고 하네스는 실제 실행과 관찰, 권한, 종료를 관리한다." src="assets/01-agent-loop.png" style="display:block;width:100%;max-width:100%;height:auto;margin:auto;"/><figcaption style="font-size:.84em;color:#64748b;line-height:1.6;margin:.5em 0;">출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이러한 전체 과정을 연결하는 환경을 하네스로 이해할 수 있다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">프롬프트 엔지니어링과 하네스 엔지니어링은 무엇이 다를까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">프롬프트 엔지니어링이 AI에게 무엇을 어떻게 요청할지에 관한 것이라면, 하네스 엔지니어링은 그 요청을 실제로 수행하는 환경과 구조를 설계하는 것에 가깝다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">구분</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">프롬프트 엔지니어링</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">하네스 엔지니어링</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">주요 대상</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">모델에게 전달할 지시</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">모델 주변의 실행 환경</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">목적</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">적절한 답변과 판단 유도</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">안정적인 작업 수행</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">주요 구성</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">지시문, 예시, 출력 형식</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">도구, 권한, 상태, 검증, 실행 절차</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">문제 해결</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">요청 방식 개선</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">실행 구조와 정보 전달 방식 개선</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">두 기술은 서로 대체하는 관계는 아니다. 하네스 안에서도 적절한 프롬프트 설계는 필요하다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">에이전트 프레임워크나 Claude Code도 하네스일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트 프레임워크나 Claude Code와 같은 코딩 도구는 모델이 외부 기능을 사용하고 작업을 수행할 수 있는 실행 환경을 제공한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하지만 특정 도구의 이름 자체가 하네스 엔지니어링을 의미하는 것은 아니다. 기존 도구를 사용하더라도 내가 해결하려는 문제에 맞춰 작업 지침과 권한, 검증 절차를 구성할 수 있다. 반대로 직접 프로그램을 만들어 모델과 도구의 연결을 관리할 수도 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">중요한 것은 어떤 제품을 사용하느냐보다 AI가 어떤 환경에서 어떻게 일하도록 구성되어 있느냐는 것이다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">직접 해보는 것이 왜 중요할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 두 번째 챕터에서는 커밋 메시지를 생성하는 에이전트와 이를 검증하는 에이전트로 구성된 작은 팀을 만드는 실습을 소개한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">커밋 메시지는 Git에서 코드 변경 내용을 설명하는 기록이다. 이를 작성하는 역할과 검토하는 역할로 나누면 하네스의 기본 구조를 이해하기 좋은 사례가 된다.</p>
+<div aria-label="커밋 메시지 작성·검증 흐름: 생성과 검증의 역할을 분리한 실습 예시." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">커밋 메시지 작성·검증 흐름</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">코드 변경 내용</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">작성 담당</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">검토 담당</span></div><div style="text-align:center;font-size:.9em;color:#526176;line-height:1.7;margin:5px 0;">통과 → 결과 반환 / 실패 → 작성 담당에 수정 요청</div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">생성과 검증의 역할을 분리한 실습 예시.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이처럼 작은 작업을 대상으로 역할을 나누고 결과를 전달하도록 구성하면 하네스가 어떻게 작동하는지 관찰할 수 있다. 실제로 이 책의 실습을 다시 진행해 보면서 각 파일이 어떤 역할을 하는지도 확인해 보고 싶다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">책을 다시 정리하면서 든 생각</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하네스를 처음 배울 때 가장 답답했던 것은 개념을 이해하더라도 어디에 활용해야 하는지 잘 모르겠다는 것이었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트에게 역할을 부여할 수 있고, 여러 에이전트를 연결할 수 있다는 사실은 알겠는데, 내가 실제로 해결하려는 문제가 없다면 활용할 곳을 찾기 어려웠다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">결국 기술을 이해하기 위해서는 그 기술이 필요한 상황을 경험하는 것도 중요하다는 생각이 들었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">실제로 프로젝트에 하네스를 적용하면서 지나치게 많은 토큰을 사용하는 문제를 경험했고, 그 문제를 해결하는 과정에서 컨텍스트 관리와 실행 구조에 대해 다시 생각하게 되었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책을 읽는 것만으로 이해하기 어려웠던 내용이 실제 프로젝트에서 발생하는 문제와 연결되면서 조금씩 이해되는 것 같다. 아직 하네스 엔지니어링을 충분히 이해했다고 말하기는 어렵다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">다만 이제는 AI가 일을 잘하기 위해서는 모델 자체의 성능뿐만 아니라 일하는 환경도 중요하다는 것을 알게 되었다.</p>
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2em 0;"/>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">독서 범위:</strong> Chapter 1~2 — 왜 하네스인가, 30분 Quick Start</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">참고:</strong> 하네스 엔지니어링 도서 목차, 모두의연구소 AI 에이전트 3기 학습 내용 및 개인 프로젝트 경험</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">다음 글:</strong> AI 에이전트, 스킬, 오케스트레이터의 차이와 설계 방법</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">#하네스엔지니어링 #HarnessEngineering #AI에이전트 #ClaudeCode #바이브코딩 #모두의연구소 #독서기록</p>
+<p data-ke-size="size16" style="font-size:.84em;color:#64748b;line-height:1.7;margin-top:1.5em;">※ 제공된 책 목차와 개인 경험을 토대로 재구성한 학습 기록이며, 책 본문을 직접 인용하거나 저자의 구체적인 실험 결과를 재현한 글은 아니다. 책의 정확한 서명·저자·출판사 및 실제 블로그 내부 링크는 발행 전에 추가할 예정이다.</p>
+</div>

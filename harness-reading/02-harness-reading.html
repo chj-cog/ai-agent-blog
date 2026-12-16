@@ -1,0 +1,273 @@
+<!-- 티스토리 제목: AI 에이전트, 스킬, 오케스트레이터의 차이와 설계 방법 -->
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p data-ke-size="size16" style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">하네스 엔지니어링 독서 및 실습기  ·  02 / 04</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하네스를 공부하면서 가장 많이 접했던 용어는 에이전트(Agent), 스킬(Skill), 오케스트레이터(Orchestrator)였다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">각각 무엇을 의미하는지 설명을 들었을 때는 이해한 것 같았지만, 실제 프로젝트에 적용하려고 하면 어떤 내용을 어느 파일에 작성해야 하는지 헷갈렸다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 목차를 다시 살펴보니 세 가지를 책임의 관점에서 구분하고 있었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">에이전트, 스킬, 오케스트레이터는 무엇이 다를까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">현재 내가 이해한 세 가지 요소의 차이는 다음과 같다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">구분</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">핵심 질문</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에이전트(Agent)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">누가?</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업을 수행하는 주체</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">스킬(Skill)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">어떻게?</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업을 수행하는 방법과 지식</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">오케스트레이터(Orchestrator)</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">언제, 누구와?</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업 순서, 위임, 협업을 조율</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">회사에서 프로젝트를 진행하는 상황에 비유해 보았다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트는 업무를 담당하는 직원이고, 스킬은 업무 매뉴얼이나 전문적인 작업 방법이다. 오케스트레이터는 업무를 배분하고 진행 상황을 조율하는 역할에 해당한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이렇게 구분하니 각 요소가 왜 필요한지 조금 더 이해할 수 있었다. 다만 오케스트레이터가 반드시 별도의 AI 에이전트일 필요는 없다. 프로그램이나 고정된 워크플로가 조율 역할을 수행할 수도 있다.</p>
+<figure style="margin:1.5em 0;text-align:center;"><img alt="에이전트 · 스킬 · 오케스트레이터: Agent는 누가, Skill은 어떻게, Orchestrator는 언제 누구와 일할지 정한다." src="assets/02-responsibility.png" style="display:block;width:100%;max-width:100%;height:auto;margin:auto;"/><figcaption style="font-size:.84em;color:#64748b;line-height:1.6;margin:.5em 0;">출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</figcaption></figure>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">에이전트를 정의한다는 것은 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트를 정의하는 것은 단순히 AI에게 직업을 부여하는 것과는 다르다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 다음과 같이 요청할 수 있다.</p>
+<blockquote style="border-left:4px solid #2458b8;background:#f1f5fc;color:#23344c;padding:12px 18px;margin:1.5em 0;line-height:1.8;">
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">너는 백엔드 개발자야.</p>
+</blockquote>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하지만 이것만으로는 AI가 어떤 파일을 수정할 수 있는지, 작업 결과를 누구에게 전달해야 하는지, 오류가 발생했을 때 어떻게 대응해야 하는지 알기 어렵다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트의 역할을 보다 구체적으로 정의할 필요가 있다. 책의 Chapter 4에서는 에이전트 정의 파일을 역할 계약서의 관점에서 다룬다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">목차에 제시된 일곱 가지 구성 요소를 내가 이해한 방식으로 정리하면 다음과 같다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">구성 요소</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">핵심 역할</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">어떤 업무를 담당하는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업 원칙</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">어떤 기준으로 판단하는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">입출력 프로토콜</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">무엇을 받고 무엇을 반환하는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">팀 통신 프로토콜</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">누구에게 어떤 정보를 전달하는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에러 핸들링</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">문제가 발생하면 어떻게 대응하는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">협업</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">팀에서 어떤 책임을 가지는가?</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">품질 자체 검증</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">결과를 제출하기 전에 무엇을 확인하는가?</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">결국 역할의 이름보다 중요한 것은 역할의 범위와 책임을 명확하게 정의하는 것이라는 생각이 들었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">에이전트 정의 파일은 어떻게 작성할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">Claude Code에서 사용할 수 있는 에이전트 정의 파일의 형태를 단순화하면 다음과 같다. 아래는 개념을 이해하기 위해 작성한 예시다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-markdown" style="font-family:Consolas,monospace;color:inherit;">---
+name: qa-engineer
+description: 코드 변경사항과 테스트 결과를 검토한다.
+model: sonnet
+tools: Read, Grep, Glob
+---
+
+# 핵심 역할
+
+구현된 기능이 요구사항에 맞는지 검토한다.
+
+# 작업 원칙
+
+- 실제 코드와 근거를 바탕으로 판단한다.
+- 확인하지 않은 기능을 통과했다고 보고하지 않는다.
+
+# 제한 사항
+
+- 소스코드를 직접 수정하지 않는다.
+- 테스트의 기대값을 임의로 변경하지 않는다.
+
+# 결과 형식
+
+- 발견된 문제
+- 문제의 심각도
+- 관련 파일
+- 수정 제안
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여기서 <code style="font-family:Consolas,monospace;background:#edf3fc;color:#203b6d;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere;">name</code>, <code style="font-family:Consolas,monospace;background:#edf3fc;color:#203b6d;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere;">description</code>, <code style="font-family:Consolas,monospace;background:#edf3fc;color:#203b6d;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere;">model</code>, <code style="font-family:Consolas,monospace;background:#edf3fc;color:#203b6d;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere;">tools</code> 등의 정보가 작성되는 상단 영역을 프론트매터(Front Matter)라고 한다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">필드</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">name</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에이전트의 이름</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">description</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">어떤 상황에서 호출할지에 관한 설명</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">model</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">사용할 AI 모델</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">tools</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">사용할 수 있는 도구</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 예시는 읽기 전용 검토 담당자를 가정한 것이므로 테스트를 직접 실행하는 권한은 포함하지 않았다. 실제로 어떤 필드와 도구를 사용할 수 있는지는 Claude Code의 버전과 실행 환경에 따라 확인해야 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">에이전트에게 모든 권한을 부여하면 안 될까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI가 할 수 있는 일이 많아지면 더 효율적으로 작업할 수 있을 것 같지만, 반대로 문제가 발생할 수 있는 범위도 넓어진다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 검수 담당자가 개발 코드를 자유롭게 수정할 수 있다면 발견한 문제를 직접 해결할 수도 있다. 하지만 검수와 구현의 책임이 섞이면서 무엇이 잘못되었고 누가 수정했는지 구분하기 어려워질 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이러한 문제를 줄이기 위해 역할에 필요한 권한만 부여하는 방법을 생각해 볼 수 있다. 이를 <strong style="font-weight:750;">최소 권한 원칙(Principle of Least Privilege)</strong>이라고 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">스킬(Skill)이란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">스킬은 AI가 특정 작업을 수행하기 위해 필요한 지식과 작업 절차를 재사용할 수 있도록 구성한 것이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 코드 검수 스킬에는 다음과 같은 내용을 넣을 수 있다.</p>
+<ol style="padding-left:1.6em;line-height:1.9;margin:0 0 1.25em;">
+<li style="margin:.35em 0;word-break:keep-all;">변경된 파일을 확인한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">요구사항과 변경 내용을 비교한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">관련 테스트 결과를 확인한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">보안 및 오류 처리 문제를 점검한다.</li>
+<li style="margin:.35em 0;word-break:keep-all;">발견된 문제와 근거를 정리한다.</li>
+</ol>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트가 어떤 역할을 담당하는지 정의한다면, 스킬은 해당 업무를 어떻게 수행할지 알려준다. 같은 스킬을 여러 에이전트가 활용하도록 구성할 수도 있다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">스킬을 만들었는데 왜 호출되지 않을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">스킬을 만들어 놓았다고 해서 AI가 언제나 적절한 상황에서 사용하는 것은 아니다. 스킬의 설명(description)이 모호하면 어떤 작업에서 해당 스킬을 사용해야 하는지 판단하기 어려울 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 다음과 같은 설명은 범위가 넓다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">개발 작업에 사용한다.
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">반면 호출 조건을 좀 더 구체적으로 작성할 수 있다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">기존 기능의 소스코드를 수정하거나
+새로운 기능을 구현할 때 사용한다.
+단순한 문서 검토에는 사용하지 않는다.
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 Chapter 5에서도 스킬의 description을 설계하는 문제를 다루고 있었다. 스킬을 만드는 것뿐만 아니라 언제 사용해야 하는지를 설명하는 것도 중요한 부분이라고 이해했다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">Progressive Disclosure란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">스킬을 설계하는 내용에서 특히 관심이 갔던 개념은 Progressive Disclosure, 즉 점진적 정보 공개다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI에게 모든 정보를 처음부터 전달하는 대신 필요한 정보만 먼저 제공하고, 작업을 수행하면서 상세한 자료가 필요한 시점에 추가로 읽도록 구성하는 방식이다.</p>
+<div aria-label="Progressive Disclosure · 점진적 정보 공개: 모든 상세 문서를 처음부터 읽게 하지 않는 구조." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">Progressive Disclosure · 점진적 정보 공개</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">1. 이름과 설명</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">2. SKILL.md 핵심 지침</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">3. References · Scripts</span></div><div style="text-align:center;font-size:.9em;color:#526176;line-height:1.7;margin:5px 0;">필요한 경우에만 다음 단계의 정보를 로드</div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">모든 상세 문서를 처음부터 읽게 하지 않는 구조.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">단계</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">제공하는 정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">1단계</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">스킬의 이름과 설명</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">2단계</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">핵심 작업 지침</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">3단계</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">필요할 때 참고하는 상세 문서와 예제</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 다음과 같은 파일 구조를 생각해 볼 수 있다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">development/
+├── SKILL.md
+└── references/
+    ├── backend-guide.md
+    ├── frontend-guide.md
+    └── database-guide.md
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">백엔드 코드를 수정하는 작업이라면 데이터베이스나 백엔드 관련 문서가 필요할 수 있지만, 프론트엔드 관련 문서까지 항상 읽을 필요는 없다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 개념은 실제 프로젝트에서 하네스를 경량화했던 경험과도 연결된다. 당시에는 작업을 시작하기 전에 긴 PRD와 여러 지침을 반복해서 읽으면서 토큰 사용량이 많아지는 문제가 있었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모든 문서를 읽도록 하는 것보다 필요한 시점에 필요한 정보를 읽도록 설계하는 것이 중요하다는 점을 다시 생각하게 되었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">Why-First 원칙은 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책에서는 스킬 설계의 또 다른 원칙으로 Why-First를 제시한다. 이를 내가 이해한 방식으로 표현하면 규칙 자체만 제공하기보다 그 규칙이 필요한 이유도 함께 설명하는 것이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 다음과 같은 규칙이 있다고 가정해 보자.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">테스트 코드를 임의로 수정하지 않는다.
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여기에 이유를 추가할 수 있다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">테스트의 기대값을 변경해 실패를 숨기면
+실제 기능이 요구사항을 만족하는지
+판단할 수 없기 때문이다.
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이유를 이해할 수 있도록 지침을 구성하면 예상하지 못한 상황에서 판단할 때도 참고할 기준이 생긴다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">다만 반드시 실행을 차단해야 하는 보안 규칙이라면 설명만 제공하는 것으로는 부족할 수 있다. 도구 권한이나 프로그램의 검증 로직으로 제한해야 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">오케스트레이터는 어떤 역할을 할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여러 에이전트가 있다면 각각의 역할을 정의하는 것만으로는 충분하지 않다. 누구에게 작업을 맡길지, 어떤 작업이 먼저 수행되어야 하는지, 결과를 어떻게 전달할지 정해야 한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">오케스트레이터는 이러한 실행 흐름을 조율한다.</p>
+<pre class="notranslate" style="background:#182538;color:#f0f5fb;border-radius:7px;padding:16px;overflow-x:auto;white-space:pre;font-size:.9em;line-height:1.65;margin:1.25em 0 1.6em;"><code class="language-text" style="font-family:Consolas,monospace;color:inherit;">사용자 요청
+    ↓
+오케스트레이터
+    ↓
+설계 담당 → 개발 담당 → 검수 담당
+              ↑             ↓
+              └── 수정 요청 ─┘
+                            ↓
+                         결과 반환
+</code></pre>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책에서는 팀 생성, 작업 배정, 에이전트 간 메시지 전달 등의 개념도 다루고 있었다. 목차에 등장하는 TeamCreate, TaskCreate, SendMessage와 같은 도구는 이러한 팀 구성과 협업을 이해하기 위한 사례다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하지만 여러 에이전트를 구성하는 모든 방식에서 반드시 이러한 도구가 필요한 것은 아니다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">세 가지 요소의 책임이 섞이면 어떤 문제가 발생할까?</h2>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">문제</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">발생할 수 있는 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에이전트가 모든 역할을 수행</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">책임 구분과 독립적인 검증이 어려워진다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">스킬이 팀 전체를 지휘</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업 절차와 조율 책임이 뒤섞인다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">오케스트레이터가 모든 작업을 직접 수행</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">위임을 통한 효율성이 줄어든다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에이전트 파일에 모든 상세 지침을 작성</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">불필요한 컨텍스트가 증가할 수 있다.</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여러 파일로 나누는 것 자체가 목적은 아니다. 각각의 역할과 지침을 변경할 때 어떤 부분에 영향을 주는지 이해할 수 있도록 구성하는 것이 중요하다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">이번 내용을 정리하며 든 생각</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예전에는 Claude에게 하네스를 만들어 달라고 요청하고 만들어진 파일들을 사용하는 데 집중했다. 하지만 파일이 존재한다고 해서 내가 그 역할을 이해하고 있는 것은 아니었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이제는 에이전트 정의 파일을 보면 누가 일을 하는지, 스킬 파일을 보면 어떤 방법으로 일을 하는지, 오케스트레이터를 보면 어떻게 작업이 연결되는지 확인해야겠다는 생각이 든다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI가 만들어 준 구조를 그대로 사용하는 것에서 벗어나 필요에 따라 내가 판단하고 수정할 수 있으려면 이러한 기본 개념을 이해하는 과정이 필요할 것 같다.</p>
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2em 0;"/>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">독서 범위:</strong> Chapter 3~6 — 책임 분리, 에이전트 정의, 스킬 설계, 오케스트레이터</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">참고:</strong> 하네스 엔지니어링 도서 목차 및 개인 프로젝트 경험</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">다음 글:</strong> 멀티 에이전트 아키텍처 패턴 6가지와 하네스 설계 방법</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">#AI에이전트 #Agent #Skill #오케스트레이터 #ProgressiveDisclosure #ClaudeCode #하네스엔지니어링</p>
+<p data-ke-size="size16" style="font-size:.84em;color:#64748b;line-height:1.7;margin-top:1.5em;">※ 제공된 책 목차와 개인 경험을 토대로 재구성한 학습 기록이며, 책 본문을 직접 인용하거나 저자의 구체적인 실험 결과를 재현한 글은 아니다. 책의 정확한 서명·저자·출판사 및 실제 블로그 내부 링크는 발행 전에 추가할 예정이다.</p>
+</div>

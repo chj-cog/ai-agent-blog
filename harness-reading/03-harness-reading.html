@@ -1,0 +1,174 @@
+<!-- 티스토리 제목: 멀티 에이전트 아키텍처 패턴 6가지와 하네스 설계 방법 -->
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p data-ke-size="size16" style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">하네스 엔지니어링 독서 및 실습기  ·  03 / 04</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하네스를 배우면서 에이전트와 스킬을 정의하는 방법은 조금씩 이해하게 되었다. 그런데 또 다른 의문이 생겼다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">에이전트를 몇 개 만들어야 하고, 각각을 어떤 방식으로 연결해야 할까? 모든 프로젝트에 동일한 하네스를 사용해도 되는 것일까?</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이번에는 책에서 다루는 메타 하네스와 여섯 가지 아키텍처 패턴을 중심으로 이 질문을 정리해 보려고 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">메타 하네스(Meta Harness)란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">일반적인 하네스가 AI 에이전트의 작업 환경을 구성하는 것이라면, 메타 하네스는 그러한 하네스를 설계하고 생성하거나 개선하는 상위 작업 구조로 이해할 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">프로젝트를 만들 때마다 에이전트의 역할과 스킬, 협업 방식을 처음부터 정의해야 한다면 비슷한 작업을 반복하게 된다. 이러한 하네스 설계 과정 자체를 하나의 재사용 가능한 작업 절차로 구성하는 것이다.</p>
+<div aria-label="메타 하네스 설계 흐름: 하네스를 설계하는 과정 자체를 재사용 가능한 절차로 구성한다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">메타 하네스 설계 흐름</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">업무 설명</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">도메인 분석</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">팀·스킬 설계</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">하네스 구성</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">검증 및 개선</span></div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">하네스를 설계하는 과정 자체를 재사용 가능한 절차로 구성한다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">다만 메타 하네스를 사용한다고 해서 모든 프로젝트에 적절한 하네스가 자동으로 완성되는 것은 아닐 것이다. 사용자가 어떤 문제를 해결하고 싶은지, 어떤 기준으로 결과를 판단할지 설명하는 과정은 여전히 필요하다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스는 어떤 순서로 설계할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 Chapter 7에서는 메타 하네스의 설계 과정을 여섯 단계로 구분하고 있었다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">단계</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">주요 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 1</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">도메인 분석</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 2</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">팀 아키텍처 설계</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 3</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">에이전트 정의</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 4</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">스킬 생성</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 5</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">오케스트레이션 구성</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">Phase 6</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">검증</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 단계들을 보면서 가장 중요하게 생각하게 된 것은 첫 번째 도메인 분석이다. 여기서 도메인이란 AI에게 맡기고자 하는 업무 분야나 해결하려는 문제의 영역을 의미한다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">예를 들어 AI를 활용해 마케팅 영상을 제작한다고 가정하면 상품 분석, 마케팅 전략 수립, 대본 작성, 콘티 제작, 영상 검수 등의 작업이 필요할 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">반면 소프트웨어 개발에서는 요구사항 분석, 아키텍처 설계, 코드 구현, 테스트, 보안 검토 등의 작업이 필요하다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">해결하려는 문제가 다르기 때문에 에이전트와 스킬의 구성도 달라질 수 있다. 무조건 하네스를 먼저 만드는 것보다 어떤 일을 맡길 것인지 분석하는 것이 우선이라는 생각이 들었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">아키텍처 패턴이란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">아키텍처 패턴은 여러 구성 요소를 어떤 구조로 연결하고 협력하도록 만들 것인지에 관한 설계 방식이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">같은 수의 에이전트를 사용하더라도 연결 구조에 따라 실행 방식과 비용, 결과가 달라질 수 있다. 책의 Chapter 8에서는 여섯 가지 패턴을 제시하고 있다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 1. 파이프라인(Pipeline)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">파이프라인은 작업을 정해진 순서에 따라 실행하는 구조다.</p>
+<div aria-label="01 · 파이프라인: 앞 단계의 결과가 다음 단계의 입력으로 전달된다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">01 · 파이프라인</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">분석</span> <span style="color:#526176;">→</span> <span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">설계</span> <span style="color:#526176;">→</span> <span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">구현</span> <span style="color:#526176;">→</span> <span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">검증</span></div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">앞 단계의 결과가 다음 단계의 입력으로 전달된다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">앞 단계의 결과가 다음 단계의 입력으로 사용되는 작업에 적합하다. 예를 들어 마케팅 영상 제작에서는 상품을 분석한 뒤 전략을 수립하고, 그 전략을 기반으로 대본과 콘티를 만드는 방식이 가능하다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">다만 앞 단계가 잘못되면 이후 단계에도 영향을 줄 수 있으므로 적절한 검증 지점이 필요하다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 2. 팬아웃·팬인(Fan-out / Fan-in)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하나의 작업을 여러 방향으로 나누어 독립적으로 수행한 뒤 결과를 합치는 구조다.</p>
+<div aria-label="02 · 팬아웃 / 팬인: 독립적인 관점을 병렬로 분석하고 결과를 합친다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">02 · 팬아웃 / 팬인</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">코드 변경사항</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">보안 분석</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">성능 분석</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">기능 검토</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">결과 종합</span></div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">독립적인 관점을 병렬로 분석하고 결과를 합친다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여러 관점의 분석이 필요하거나 서로 독립적인 작업을 동시에 수행할 수 있을 때 활용할 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">반대로 작업 범위가 명확하지 않으면 여러 에이전트가 같은 내용을 반복해서 분석할 수 있다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 3. 전문가 풀(Expert Pool)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">작업의 종류에 따라 적절한 전문가 에이전트에게 업무를 맡기는 방식이다.</p>
+<div aria-label="03 · 전문가 풀: 모든 전문가를 호출하지 않고 필요한 담당자를 선택한다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">03 · 전문가 풀</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">요청</span> <span style="color:#526176;">→</span> <span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">라우터</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">프론트엔드</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">백엔드</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">DB</span></div><div style="text-align:center;font-size:.9em;color:#526176;line-height:1.7;margin:5px 0;">요청 유형에 맞는 전문가만 선택</div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">모든 전문가를 호출하지 않고 필요한 담당자를 선택한다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모든 에이전트를 매번 호출하는 것이 아니라 해당 작업에 필요한 에이전트를 선택한다. 작업별로 필요한 전문성이 다를 때 활용할 수 있으며, 불필요한 에이전트 호출을 줄이는 데도 도움이 될 수 있다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 4. 생성·검증(Generator-Verifier)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">한 에이전트가 결과를 만들고 다른 에이전트가 검증하는 구조다.</p>
+<div aria-label="04 · 생성 / 검증: 품질 검증과 재시도 제한을 함께 설계한다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">04 · 생성 / 검증</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">결과 생성</span> <span style="color:#526176;">→</span> <span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">독립 검증</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">통과 → 완료</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">실패 → 수정</span></div><div style="text-align:center;font-size:.9em;color:#526176;line-height:1.7;margin:5px 0;">재검증은 정해진 한도 안에서 반복</div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">품질 검증과 재시도 제한을 함께 설계한다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI가 작성한 코드나 문서의 품질을 확인할 때 활용할 수 있다. 실제로 내가 프로젝트에 하네스를 적용하면서 사용했던 개발과 독립 검수의 구조도 이 패턴과 연결해서 생각해 볼 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">다만 검증과 수정이 끝없이 반복되면 작업 시간과 토큰 사용량이 크게 증가할 수 있다. 따라서 최대 재시도 횟수나 사용자에게 판단을 요청하는 조건이 필요하다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 5. 감독자(Supervisor)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">감독자가 작업의 진행 상황과 결과를 확인하면서 필요한 에이전트를 동적으로 선택하고 조율하는 방식이다.</p>
+<div aria-label="05 · 감독자: 감독자가 진행 상황에 따라 다음 담당자를 결정한다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">05 · 감독자</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">감독자</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">Agent A</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">Agent B</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">Agent C</span></div><div style="text-align:center;font-size:.9em;color:#526176;line-height:1.7;margin:5px 0;">실행 결과를 감독자에게 반환 → 다음 행동 동적 결정</div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">감독자가 진행 상황에 따라 다음 담당자를 결정한다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">미리 정해진 순서만으로 해결하기 어려운 업무에 활용할 수 있다. 다만 감독자가 지나치게 많은 정보를 처리하거나 모든 판단을 담당하게 되면 새로운 병목이 발생할 수 있다.</p>
+<h3 data-ke-size="size23" style="font-size:1.18em;line-height:1.5;font-weight:700;color:#2458b8;margin:1.65em 0 .7em;word-break:keep-all;">패턴 6. 계층적 위임(Hierarchical Delegation)</h3>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">업무를 여러 책임 수준으로 나누어 위임하는 구조다.</p>
+<div aria-label="06 · 계층적 위임: 업무를 책임 수준에 따라 나누어 위임한다." role="img" style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:18px;margin:1.5em 0;line-height:1.7;"><p style="margin:0 0 12px;color:#2458b8;font-size:.95em;font-weight:700;text-align:center;">06 · 계층적 위임</p><div style="text-align:center;line-height:1.8;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#edf3fc;color:#203b6d;font-weight:700;line-height:1.5;">총괄</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">개발 팀장</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">품질 팀장</span></div><div style="text-align:center;color:#2458b8;font-weight:bold;line-height:1.4;">↓</div><div style="text-align:center;"><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">백엔드</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">프론트엔드</span><span style="display:inline-block;vertical-align:middle;padding:9px 13px;margin:3px;border:1px solid #d9e2ec;border-radius:6px;background:#e5f4f2;color:#126963;font-weight:700;line-height:1.5;">검수</span></div><p style="margin:12px 0 0;font-size:.84em;color:#526176;text-align:center;line-height:1.7;">업무를 책임 수준에 따라 나누어 위임한다.<br/>출처: 제공된 도서 목차 및 학습 내용 기반 자체 재구성(AI 보조).</p></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">규모가 큰 프로젝트에서 복잡한 업무를 분리하는 데 활용할 수 있다. 그러나 계층이 늘어날수록 정보 전달과 결과 취합에 드는 비용도 커질 수 있다. 중간 전달 과정에서 중요한 컨텍스트가 손실될 가능성도 고려해야 한다.</p>
+<div style="border:1px solid #d9e2ec;border-radius:10px;background:#f6f8fc;padding:14px;margin:1.5em 0;line-height:1.7;"><p data-ke-size="size16"><strong>Architecture Playground — 여섯 가지 패턴 실습</strong></p><p data-ke-size="size16">패턴과 상황을 선택하고 단계별 실행을 관찰한다. 실제 AI 호출이나 토큰 측정이 아닌 규칙 기반 학습 시뮬레이션이다.</p><div style="display:block;position:static;min-height:920px;margin:12px 0;clear:both;"><iframe height="920" loading="lazy" src="architecture-playground.html" style="display:block;position:static;width:100%;height:920px;border:0;" title="멀티 에이전트 아키텍처 실습" width="100%"></iframe></div><p data-ke-size="size16"><a href="architecture-playground.html" rel="noopener noreferrer" target="_blank">실습실 새 창에서 열기</a> · 출처: 제공된 목차 및 학습 내용 기반 자체 제작(AI 보조).</p></div><h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">여섯 가지 아키텍처 패턴 비교</h2>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">패턴</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">적합한 상황</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">주의할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">파이프라인</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업 순서가 명확함</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">이전 단계의 오류 전파</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">팬아웃·팬인</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">독립적인 병렬 작업</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">중복 작업과 결과 취합</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">전문가 풀</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업별 전문성 차이</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">잘못된 전문가 선택</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">생성·검증</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">결과의 품질 확인</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">반복 검수 및 토큰 증가</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">감독자</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">상황에 따른 동적 판단</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">조율 병목</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">계층적 위임</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">복잡하고 규모가 큰 업무</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">정보 손실과 조율 비용</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 패턴들이 서로 완전히 분리되어야 하는 것은 아니다. 실제 프로젝트에서는 파이프라인을 기본으로 구성하고, 특정 단계에서 여러 에이전트가 병렬로 작업하도록 하거나 생성·검증 패턴을 함께 적용할 수도 있다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">팀과 서브에이전트는 무엇이 다를까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">여러 에이전트를 활용하더라도 항상 팀 형태로 구성할 필요는 없다. 책의 Chapter 9에서는 팀, 서브에이전트, 하이브리드의 실행 방식을 구분해서 다루고 있었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">내가 이해한 내용을 비교하면 다음과 같다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table data-ke-align="alignLeft" style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">방식</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">실행 구조</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">활용 상황</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">서브에이전트</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">주 에이전트가 특정 작업을 위임하고 결과를 받는다.</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">독립적인 분석이나 검토</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">팀</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">여러 에이전트가 업무를 공유하고 서로 소통한다.</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">상호 협력이 필요한 복잡한 프로젝트</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">하이브리드</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">작업의 특성에 따라 두 방식을 함께 사용한다.</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;word-break:keep-all;">다양한 업무가 혼합된 프로젝트</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">팀을 만들면 여러 에이전트가 정보를 주고받으며 작업할 수 있지만, 그만큼 통신과 조율에 드는 비용도 증가할 수 있다. 간단한 작업은 서브에이전트 하나로 처리하는 것이 더 적절할 수도 있다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">나는 어떤 하네스를 구성해야 할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">책의 내용을 정리하면서 과거에 Claude에게 하네스를 만들어 달라고 요청했던 경험을 떠올렸다. 당시에는 어떤 아키텍처 패턴이 필요한지, 에이전트를 언제 호출해야 하는지 충분히 이해하지 못했다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">그러다 보니 설계 담당과 개발 담당, 검수 담당이 있는 구조를 만들어 놓고도 실제로 어떤 작업에 어떤 에이전트를 사용해야 효율적인지 판단하기 어려웠다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">지금 다시 설계한다면 다음 질문부터 생각해 보고 싶다.</p>
+<ul style="padding-left:1.6em;line-height:1.9;margin:0 0 1.25em;">
+<li style="margin:.35em 0;word-break:keep-all;">어떤 일을 AI에게 맡기고 싶은가?</li>
+<li style="margin:.35em 0;word-break:keep-all;">작업 순서가 정해져 있는가?</li>
+<li style="margin:.35em 0;word-break:keep-all;">여러 작업을 독립적으로 수행할 수 있는가?</li>
+<li style="margin:.35em 0;word-break:keep-all;">별도의 검증 담당자가 필요한가?</li>
+<li style="margin:.35em 0;word-break:keep-all;">에이전트 간에 실시간으로 소통해야 하는가?</li>
+<li style="margin:.35em 0;word-break:keep-all;">여러 모델을 호출하는 비용을 감수할 가치가 있는가?</li>
+</ul>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">아직 어떤 패턴을 선택해야 하는지 능숙하게 판단할 수 있는 단계는 아니다. 그래도 하네스를 구성하는 데 정해진 하나의 정답이 있는 것이 아니라, 해결하려는 문제에 맞는 구조를 선택해야 한다는 점은 이해하게 되었다.</p>
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2em 0;"/>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">독서 범위:</strong> Chapter 7~9 — 메타 하네스, 여섯 가지 아키텍처 패턴, 팀·서브에이전트·하이브리드</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">참고:</strong> 하네스 엔지니어링 도서 목차, 모두의연구소 AI 에이전트 3기 학습 내용</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;"><strong style="font-weight:750;">다음 글:</strong> 하네스는 왜 계속 개선해야 할까? Claude Code 경량화 경험과 하네스의 진화</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">#하네스엔지니어링 #멀티에이전트 #메타하네스 #아키텍처패턴 #오케스트레이션 #Subagent #바이브코딩</p>
+<p data-ke-size="size16" style="font-size:.84em;color:#64748b;line-height:1.7;margin-top:1.5em;">※ 제공된 책 목차와 개인 경험을 토대로 재구성한 학습 기록이며, 책 본문을 직접 인용하거나 저자의 구체적인 실험 결과를 재현한 글은 아니다. 책의 정확한 서명·저자·출판사 및 실제 블로그 내부 링크는 발행 전에 추가할 예정이다.</p>
+</div>
