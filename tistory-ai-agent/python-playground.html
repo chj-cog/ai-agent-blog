@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>파이썬 실습실 | AI 에이전트 학습기</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#64748b;--line:#dbe3ed;--blue:#2458b8;--bg:#f4f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,'Malgun Gothic',sans-serif}main{max-width:1100px;margin:auto;padding:24px}header{margin-bottom:20px} .kicker{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.07em}h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:8px 0}h2{font-size:17px;margin:0 0 10px}p{margin:6px 0 12px}.muted,small{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;padding:7px 13px;color:var(--ink)}button:hover{border-color:var(--blue)}button.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}textarea,pre{font:13px/1.65 Consolas,'D2Coding',monospace;tab-size:4}textarea{display:block;width:100%;min-height:315px;resize:vertical;padding:15px;background:#111d30;color:#e8f0ff;border:1px solid #253754;border-radius:8px;outline-offset:3px;white-space:pre}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b2b;color:#e6edf7;border-radius:8px;padding:14px;min-height:100px;max-height:260px;overflow:auto;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.status{font-size:13px;color:var(--muted)}.error{color:#b42318}.concept{padding:10px 0;border-bottom:1px solid var(--line)}.concept:last-child{border-bottom:0}.concept strong{color:var(--blue)}.concept p{margin:2px 0 0;font-size:14px}.line{font-size:12px;color:var(--muted)}.challenge{background:#eef4ff;border-left:3px solid var(--blue);padding:10px 12px;border-radius:4px;margin:12px 0}.stack{display:grid;gap:14px;align-content:start}footer{font-size:12px;color:var(--muted);margin-top:14px}a{color:var(--blue)}@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:1fr}textarea{min-height:250px}}
+</style></head><body><main>
+<header><div class="kicker">모두의연구소 AI 에이전트 3기 · 학습기 7편</div><h1>직접 실행하며 배우는 파이썬</h1><p>예제를 선택하고 코드를 바꿔 보세요. 실제 실행 결과와 코드에 사용된 문법의 설명을 확인할 수 있습니다.</p><small>처음 실행할 때 파이썬 실행 엔진을 인터넷에서 불러옵니다. 별도 설치나 API 키는 필요하지 않습니다.</small></header>
+<nav class="tabs" id="tabs" aria-label="실습 주제"></nav>
+<div class="layout"><section class="panel"><h2 id="lessonTitle"></h2><p id="intro" class="muted"></p><label for="editor" class="line">Python 코드 · 직접 수정 가능</label><textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="파이썬 코드 편집기"></textarea><div class="toolbar"><button id="run" class="primary">▶ 실행</button><button id="stop" disabled>중지</button><button id="reset">예제 복원</button><span id="status" class="status" role="status">실행 준비</span></div><div class="challenge"><strong>직접 실험해 보기</strong><div id="challenge"></div></div><small>Ctrl + Enter로 실행 · Tab으로 들여쓰기</small></section>
+<div class="stack"><section class="panel"><h2>실행 결과</h2><pre id="output" aria-live="polite">실행 버튼을 눌러 주세요.</pre></section><section class="panel"><h2>이 코드는 어떤 기능일까?</h2><p class="muted" style="font-size:13px">실행 시 작성한 코드의 구문 구조(AST)를 분석해 문법을 설명합니다. AI가 생성하는 해설은 아닙니다.</p><div id="explain" aria-live="polite"></div></section></div></div>
+<footer>Python 실행: <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> · 외부 서버에 코드를 보내는 별도 기능 없음 · 학습용 예제이므로 input() 및 패키지 자동 설치는 지원하지 않습니다. 실행 제한 10초.</footer>
+</main><script>
+const lessons = [
+{title:'변수와 리스트',short:'01 리스트',intro:'리스트는 여러 값을 순서대로 저장합니다. 인덱스는 0부터 시작합니다.',code:`scores = [85, 65, 95, 50]\nbest = scores[0]\nprint(best)\nprint(scores[2])`,challenge:'scores[0]을 scores[1]이나 scores[4]로 바꾸면 어떤 결과가 나올까요?',hint:'scores[0]은 첫 번째 값 85를 가져옵니다.'},
+{title:'딕셔너리와 키',short:'02 딕셔너리',intro:'딕셔너리는 키와 값을 연결합니다. 리스트와 달리 키를 이용해 값을 찾습니다.',code:`phone = {\n    "철수": "010-1111-2222",\n    "영희": "010-3333-4444"\n}\nprint(phone["영희"])\nprint(list(phone.keys())[1])`,challenge:'phone["영희"]를 phone[0]으로 바꾸고 실행해 보세요. 어떤 오류가 발생하나요?',hint:'phone["영희"]는 영희의 번호를, list(phone.keys())[1]은 두 번째 키를 반환합니다.'},
+{title:'조건문과 나머지 연산자',short:'03 조건문',intro:'조건이 참일 때만 해당 코드가 실행됩니다. %는 나머지를 구하는 연산자입니다.',code:`n = 4\nif n % 2 == 0:\n    print("짝수")\nelse:\n    print("홀수")`,challenge:'n을 5로 바꿔 보세요. 또는 == 0을 != 0으로 바꾼 뒤 결과를 비교해 보세요.',hint:'n % 2 == 0은 정수 n이 짝수인지 판단하는 조건입니다.'},
+{title:'and와 or',short:'04 논리 연산',intro:'and는 모든 조건이 참이어야 하고, or는 하나라도 참이면 됩니다.',code:`score = 50\nprint(90 < score < 100)\nprint(score > 90 and score < 100)\nprint(score < 100 or score > 90)`,challenge:'score를 95, 100, 120으로 바꿔 각각의 결과를 확인해 보세요.',hint:'첫 두 조건은 90 초과 100 미만입니다. 마지막 조건은 일반적인 모든 정수에서 참입니다.'},
+{title:'반복문과 누적 계산',short:'05 반복문',intro:'반복문을 사용하면 데이터를 하나씩 처리하며 합계와 최댓값을 구할 수 있습니다.',code:`scores = [85, 65, 95, 50]\ntotal = 0\ncount = 0\nbest = scores[0]\n\nfor score in scores:\n    total += score\n    count += 1\n    if score > best:\n        best = score\n    print(f"score={score}, total={total}, best={best}")\n\nprint("평균:", total / count)\nprint("최고점:", best)`,challenge:'scores를 [-10, -20, -5]로 바꾸고, best = scores[0]과 best = 0의 결과를 비교해 보세요.',hint:'각 반복에서 합계, 개수, 최댓값이 갱신됩니다. 빈 리스트는 별도의 처리가 필요합니다.'},
+{title:'함수로 문제 나누기',short:'06 함수',intro:'함수는 특정 작업을 이름 붙여 분리하고 여러 곳에서 다시 사용할 수 있게 합니다.',code:`def get_average(scores):\n    return sum(scores) / len(scores)\n\ndef get_grade(avg):\n    if avg >= 90:\n        return "A"\n    elif avg >= 80:\n        return "B"\n    elif avg >= 70:\n        return "C"\n    else:\n        return "F"\n\ndef report(name, scores):\n    avg = get_average(scores)\n    grade = get_grade(avg)\n    print(f"{name}: 평균 {avg}점, {grade}학점")\n\nreport("김철수", [85, 90, 95])`,challenge:'점수나 이름을 바꾸거나, report("영희", [70, 80, 90])를 추가해 보세요.',hint:'report 함수는 평균 계산 → 학점 판단 → 결과 출력 순서로 작은 기능을 연결합니다.'},
+{title:'f-string과 문자열',short:'07 f-string',intro:'문자열 앞에 f를 붙이면 중괄호 속 표현식의 값을 문자열에 삽입합니다.',code:`name = "김철수"\navg = 90\ngrade = "A"\nscores = [85, 65, 95, 50]\n\nprint(f"{name}: 평균 {avg}점, {grade}학점")\nprint("{name}")\nprint(f"{scores[0]}점")`,challenge:'첫 print에서 f를 제거하거나 {avg}를 {avg + 5}로 바꿔 보세요.',hint:'f는 문자열 전체에 적용됩니다. f가 없으면 중괄호 안의 글자도 그대로 출력됩니다.'},
+{title:'자유 실습',short:'08 자유 실습',intro:'직접 코드를 작성해 보세요. 실행 결과와 감지된 문법을 확인할 수 있습니다.',code:`print("Hello, Python!")`,challenge:'앞에서 배운 변수, 리스트, 반복문, 함수를 자유롭게 조합해 보세요.',hint:'작성한 코드는 실행할 때 새로 분석됩니다.'}
+];
+const pyAnalysis = `import ast, json
+RULES = {
+ 'Assign': ('변수 할당', '오른쪽 표현식의 값을 왼쪽 이름에 연결합니다. =는 비교 연산자가 아닙니다.'),
+ 'AugAssign': ('누적·갱신', '기존 값에 연산을 적용하고 다시 저장합니다. 예: total += score.'),
+ 'List': ('리스트', '순서가 있는 여러 값을 저장합니다. 인덱스는 0부터 시작합니다.'),
+ 'Dict': ('딕셔너리', '키와 값을 쌍으로 저장합니다. 키를 이용해 값을 찾습니다.'),
+ 'Subscript': ('인덱스 또는 키 접근', '대괄호 안의 인덱스나 키를 사용해 값을 가져옵니다.'),
+ 'If': ('조건문', '조건이 참이면 해당 블록을 실행하고, 거짓이면 다음 분기나 else를 확인합니다.'),
+ 'For': ('for 반복문', '반복 가능한 대상에서 값을 하나씩 꺼내 블록을 실행합니다.'),
+ 'While': ('while 반복문', '조건이 참인 동안 블록을 반복합니다. 종료 조건에 주의하세요.'),
+ 'Compare': ('비교 연산', '==, !=, <, > 등의 연산으로 값을 비교합니다. 비교 결과는 참 또는 거짓입니다.'),
+ 'FunctionDef': ('함수 정의', 'def로 재사용 가능한 기능을 정의합니다. 호출할 때 본문이 실행됩니다.'),
+ 'Return': ('반환값', '함수 실행을 끝내고 결과를 호출한 곳으로 돌려줍니다.'),
+ 'JoinedStr': ('f-string', 'f가 붙은 문자열에서 중괄호 속 표현식을 평가하여 결과를 삽입합니다.'),
+ 'Try': ('예외 처리', '실행 중 발생한 예외를 처리할 수 있는 구조입니다.'),
+ 'Import': ('모듈 가져오기', '외부 또는 표준 라이브러리의 기능을 가져옵니다.'),
+ 'ImportFrom': ('모듈 가져오기', '모듈에서 지정한 이름을 가져옵니다.'),
+ 'ClassDef': ('클래스', '데이터와 관련 동작을 하나의 유형으로 정의합니다.'),
+ 'ListComp': ('리스트 컴프리헨션', '반복과 선택적 조건을 사용해 리스트를 간결하게 생성합니다.')
+}
+
+def inspect_code(source):
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return json.dumps({'error': f'{e.lineno}행: {e.msg}', 'items': []}, ensure_ascii=False)
+    found = {}
+    def add(name, detail, line):
+        if name not in found:
+            found[name] = {'name': name, 'detail': detail, 'lines': []}
+        if line not in found[name]['lines']:
+            found[name]['lines'].append(line)
+    for node in sorted(ast.walk(tree), key=lambda n: getattr(n, 'lineno', 0)):
+        line = getattr(node, 'lineno', 0)
+        kind = type(node).__name__
+        if kind in RULES:
+            add(*RULES[kind], line)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod):
+            add('나머지 또는 문자열 포매팅 (%)', '숫자에서는 나눗셈의 나머지를 구합니다. 문자열에서는 포매팅에도 사용됩니다.', line)
+        if isinstance(node, ast.BoolOp):
+            if isinstance(node.op, ast.And):
+                add('논리 연산 and', '모든 조건이 참이어야 전체 조건이 참입니다.', line)
+            else:
+                add('논리 연산 or', '하나 이상의 조건이 참이면 전체 조건이 참입니다.', line)
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                name = node.func.id
+                builtins = {'print': '값을 화면에 출력합니다.', 'sum': '숫자들의 합을 계산합니다.', 'len': '항목의 개수를 반환합니다.', 'list': '반복 가능한 값을 리스트로 변환합니다.', 'max': '가장 큰 값을 반환합니다.', 'range': '정수 범위를 생성합니다.'}
+                if name in builtins:
+                    add(name + '() 호출', builtins[name], line)
+                else:
+                    add('함수 호출', '함수 이름과 괄호를 사용해 기능을 실행합니다.', line)
+            elif isinstance(node.func, ast.Attribute):
+                name = node.func.attr
+                methods = {'keys': '딕셔너리의 키를 조회하는 데 쓰입니다.', 'items': '딕셔너리의 키와 값 쌍을 조회하는 데 쓰입니다.', 'values': '딕셔너리의 값을 조회하는 데 쓰입니다.'}
+                if name in methods:
+                    add('.' + name + '() 메서드', methods[name], line)
+    return json.dumps({'items': list(found.values())}, ensure_ascii=False)
+`;
+const workerCode = `const base = 'https://cdn.jsdelivr.net/pyodide/v0.29.2/full/';
+let py;
+(async()=>{try{importScripts(base+'pyodide.js');py=await loadPyodide({indexURL:base});py.runPython(${JSON.stringify(pyAnalysis)});postMessage({type:'ready'});}catch(e){postMessage({type:'fatal',message:String(e)});}})();
+onmessage=async(e)=>{if(!py)return;let ns;let limit=0;const send=(text)=>{text=String(text);if(limit>=18000)return;let rest=18000-limit;let chunk=text.slice(0,rest);limit+=chunk.length+1;postMessage({type:'out',text:chunk+(text.length>rest?'\\n[출력 제한]':'')+'\\n'});};try{py.globals.set('_source_for_analysis',e.data.code);const result=JSON.parse(py.runPython('inspect_code(_source_for_analysis)'));postMessage({type:'analysis',result});if(result.error) {send('SyntaxError: '+result.error);return;}py.setStdout({batched:send});py.setStderr({batched:send});py.setStdin({stdin:()=>{throw Error('input()은 이 실습실에서 지원하지 않습니다.');}});ns=py.toPy({});try{await py.runPythonAsync(e.data.code,{globals:ns});}catch(err){send(String(err));}}catch(err){send(String(err));}finally{if(ns)ns.destroy();postMessage({type:'done'});}};`;
+const $=id=>document.getElementById(id);let selected=0,worker=null,ready=false,busy=false,timer=null,url=null;const editor=$('editor'),output=$('output'),explain=$('explain');
+function status(t,error=false){$('status').textContent=t;$('status').className='status'+(error?' error':'');}
+function setBusy(v){busy=v;$('run').disabled=v;$('stop').disabled=!v;$('reset').disabled=v;document.querySelectorAll('#tabs button').forEach(b=>b.disabled=v);}
+function renderInitial(){explain.replaceChildren();const p=document.createElement('p');p.textContent=lessons[selected].hint;explain.append(p);const s=document.createElement('small');s.textContent='실행하면 현재 코드에서 감지한 문법을 행 번호와 함께 보여줍니다.';explain.append(s);}
+function choose(i){selected=i;const l=lessons[i];$('lessonTitle').textContent=l.title;$('intro').textContent=l.intro;editor.value=l.code;$('challenge').textContent=l.challenge;output.textContent='실행 버튼을 눌러 주세요.';document.querySelectorAll('#tabs button').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));});renderInitial();}
+lessons.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l.short;b.addEventListener('click',()=>choose(i));$('tabs').append(b);});
+function showAnalysis(r){explain.replaceChildren();if(r.error){const p=document.createElement('p');p.className='error';p.textContent='문법 오류: '+r.error;explain.append(p);return;}if(!r.items.length){explain.textContent='현재 지원하는 문법 분류가 감지되지 않았습니다.';return;}r.items.forEach(x=>{const div=document.createElement('div');div.className='concept';const strong=document.createElement('strong');strong.textContent=x.name;const line=document.createElement('div');line.className='line';line.textContent=x.lines.join(', ')+'행';const p=document.createElement('p');p.textContent=x.detail;div.append(strong,line,p);explain.append(div);});}
+function destroy(){clearTimeout(timer);if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);worker=null;url=null;ready=false;setBusy(false);}
+function fail(t){destroy();output.textContent+='\n'+t;status(t,true);}
+function start(code){if(!ready||!worker)return;clearTimeout(timer);status('실행 중…');timer=setTimeout(()=>fail('실행 시간 제한(10초)을 초과했습니다. 반복문의 종료 조건을 확인해 주세요.'),10000);worker.postMessage({code});}
+$('run').onclick=()=>{if(busy)return;const code=editor.value;if(!code.trim()){status('코드를 입력해 주세요.',true);return;}if(code.length>30000){status('코드는 30,000자 이내로 작성해 주세요.',true);return;}output.textContent='';explain.textContent='코드를 분석하는 중…';setBusy(true);if(ready){start(code);return;}status('파이썬 엔진을 불러오는 중…');try{url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));worker=new Worker(url);}catch(e){fail(String(e));return;}const w=worker;timer=setTimeout(()=>fail('엔진을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 실행해 주세요.'),90000);w.onerror=e=>{if(w===worker)fail('실행 환경 오류: '+e.message);};w.onmessage=e=>{if(w!==worker)return;const d=e.data;if(d.type==='ready'){ready=true;start(code);}else if(d.type==='out'){output.textContent+=d.text;}else if(d.type==='analysis'){showAnalysis(d.result);}else if(d.type==='fatal'){fail('파이썬 엔진 초기화 실패: '+d.message);}else if(d.type==='done'){clearTimeout(timer);setBusy(false);status('실행 종료');if(!output.textContent)output.textContent='출력 없음 (print()를 사용해 값을 출력할 수 있습니다.)';}};};
+$('stop').onclick=()=>{destroy();output.textContent+='\n[사용자가 실행을 중지했습니다.]';status('중지됨');};$('reset').onclick=()=>choose(selected);editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=editor.selectionStart;editor.setRangeText('    ',s,editor.selectionEnd,'end');}if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();$('run').click();}});choose(0);
+</script></body></html>

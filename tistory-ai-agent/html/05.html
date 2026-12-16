@@ -1,0 +1,62 @@
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">모두의연구소 AI 에이전트 3기 &nbsp;·&nbsp; AI 에이전트 학습기 05 / 07</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI 에이전트를 배우면서 MCP, Skill, Harness 등 새로운 용어들을 계속 접하게 되었다. 각각의 개념을 따로 공부할 때는 이해되는 것 같다가도 실제로 프로젝트에 적용하려고 하면 무엇을 사용해야 하는지 헷갈리곤 했다. 이번에는 <strong style="font-weight:750;">AI에게 무엇을 할 수 있는지 알려주는 것과 어떻게 일해야 하는지 알려주는 것</strong>을 구분해 보았다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">MCP(Model Context Protocol)란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">MCP는 AI 애플리케이션이 외부 도구나 데이터에 연결할 수 있도록 지원하는 공통 통신 규약이다. 예를 들어 AI가 프로젝트 진행 상황을 정리하려면 실제 업무 기록을 읽어야 한다. 매번 모든 기록을 대화창에 붙여 넣는 대신 조회 기능을 연결할 수 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">MCP는 이러한 외부 기능을 여러 AI 애플리케이션에서 공통된 방식으로 사용할 수 있게 해준다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">AI가 직접 도구를 실행하는 것일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모델이 도구를 사용하겠다고 판단하는 것과 실제 도구가 실행되는 것은 다르다. 예를 들어 평균을 계산하는 도구가 있다고 가정해 보자.</p>
+<pre data-ke-language="text" data-ke-type="codeblock" style="margin:1em 0 1.4em;padding:18px 20px;background:#172439;color:#e9f0fa;border:1px solid #273953;border-radius:8px;overflow-x:auto;font-size:.88em;line-height:1.65;white-space:pre;tab-size:4;"><code class="language-text" style="font-family:Consolas,Menlo,monospace;">사용자 요청: 8, 10, 12의 평균을 구해줘.
+모델의 도구 호출 요청: calculate_average([8, 10, 12])
+프로그램의 실제 실행 결과: 10
+모델의 최종 답변: 세 숫자의 평균은 10입니다.
+</code></pre>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="모델의 도구 호출 요청과 AI 앱, MCP 서버의 실제 실행 및 결과 반환 과정" loading="lazy" src="assets/05-call.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">모델의 도구 호출 요청과 AI 앱, MCP 서버의 실제 실행 및 결과 반환 과정 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 예시는 도구 호출 구조를 설명하기 위해 단순화한 것이다. 모델은 어떤 도구를 어떤 입력으로 사용해야 할지 결정할 수 있지만 실제 실행은 연결된 프로그램이 수행한다. 수업에서 다룬 Colab MCP도 이런 구조를 이해하는 사례였다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">Skill이란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">Skill은 AI가 특정 작업을 수행할 때 참고할 수 있도록 작업 방법과 절차를 정리한 재사용 가능한 지침이다. 예를 들어 데이터 분석을 요청할 때마다 데이터 확인, 분석 목적 설명, 계산 코드 실행, 실제 결과에 근거한 설명 등을 전달하는 대신 재사용 가능한 작업 지침으로 구성할 수 있다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="SKILL.md에 작업 절차를 기록하고 상세 설명은 필요에 따라 참조하는 구조" loading="lazy" src="assets/05-skill.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">SKILL.md에 작업 절차를 기록하고 상세 설명은 필요에 따라 참조하는 구조 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">MCP, Skill, Harness는 무엇이 다를까?</h2>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="Agent, MCP, Skill, Harness의 역할 비교" loading="lazy" src="assets/05-relations.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">Agent, MCP, Skill, Harness의 역할 비교 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">구분</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">역할</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">MCP</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">외부 도구 및 데이터 연결 규약</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">Colab, 업무 기록 조회</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">Skill</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">특정 업무의 수행 방법 제공</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">분석 및 검수 절차</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">Harness</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">실제 작업 환경 구성 및 관리</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">권한, 상태, 종료 조건</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">Agent</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">상황에 따라 다음 행동 선택</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">필요한 데이터와 도구 판단</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">데이터 분석 에이전트를 만든다면 MCP를 통해 데이터를 가져오는 도구를 연결하고, Skill을 통해 분석 절차를 알려줄 수 있다. 하네스는 도구와 지침을 실제 작업에 연결하면서 허용된 범위와 실행 결과 등을 관리한다. 물론 MCP나 Skill을 반드시 사용해야 하는 것은 아니다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">Skill은 많을수록 좋을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">작업 지침을 많이 작성하면 AI가 더 체계적으로 일할 것 같지만, 필요한 것보다 많은 지침을 매번 읽게 하면 컨텍스트가 불필요하게 커질 수 있다. 내 프로젝트에 하네스를 적용했을 때도 작업 시작 전에 읽어야 하는 문서가 너무 많거나 검수 절차가 지나치게 반복되면서 많은 토큰을 사용했다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">따라서 Skill을 구성할 때도 어떤 작업에서 재사용할 것인지, 반드시 필요한 규칙은 무엇인지를 생각해야 할 것 같다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">MCP와 Skill을 배우며 든 생각</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI를 잘 사용하려면 질문을 잘하는 것만으로는 부족할 수 있다. 어떤 도구를 사용할 수 있는지, 어떤 정보가 전달되는지, 어떤 절차를 따라야 하는지 이해하는 것도 중요하다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">아직 모든 기술을 능숙하게 활용하는 단계는 아니다. 그래도 새로운 용어들을 단순히 외우는 것이 아니라 내가 만드는 프로젝트의 구조에 대입해 보니 각각의 기술이 왜 필요한지 조금씩 이해할 수 있었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">공식 소개: <a href="https://modelcontextprotocol.io/" style="color:#2458b8;text-decoration:underline;">Model Context Protocol</a></p>
+
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2.4em 0 1.4em;"><div style="font-size:.9em;line-height:1.8;"><p style="margin:0 0 .5em;"><strong>학습 과정</strong> · 모두의연구소 AI 에이전트 3기</p><p style="margin:0 0 .5em;"><strong>참고 자료</strong> · AI Agent 파헤치기 — 에이전트와 도구 연결</p><p style="margin:0 0 .5em;"><strong>그림 출처</strong> · 수강 교안 및 개인 실습 기록을 바탕으로 자체 재구성(AI 보조). 외부 사진 사용 없음.</p><p style="margin:0 0 .5em;" data-series-post="4">이전 글: OpenClaw란? AI가 나 대신 일하는 환경 이해하기</p><p style="margin:0 0 .5em;" data-series-post="6">다음 글: Claude Code 하네스 적용 후기: 토큰을 너무 많이 사용하는 문제와 경량화 과정</p></div>
+</div>

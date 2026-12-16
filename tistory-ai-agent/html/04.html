@@ -1,0 +1,55 @@
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">모두의연구소 AI 에이전트 3기 &nbsp;·&nbsp; AI 에이전트 학습기 04 / 07</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">지금까지 AI를 사용할 때는 대부분 채팅창이나 코딩 에이전트를 열고 직접 작업을 요청했다. 그런데 AI가 계속 실행되고 있는 환경에서 필요한 순간에 메시지를 보내거나, 정해진 시간에 특정 업무를 수행하게 할 수도 있다. 이번 수업에서는 이러한 개인 AI 어시스턴트 환경을 구성할 수 있는 OpenClaw에 대해 배웠다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">OpenClaw란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">OpenClaw는 채팅을 통해 AI에게 작업을 요청하고, 연결된 도구를 사용해 실제 업무를 수행하도록 구성할 수 있는 오픈소스 개인 AI 어시스턴트다. 설정된 환경과 권한 안에서 파일을 읽거나 도구를 실행하고, 반복 업무를 예약할 수도 있다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">특히 Telegram 같은 외부 메시지 채널을 통해 AI에게 작업을 요청할 수 있다는 점이 흥미로웠다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">OpenClaw는 어떻게 작동할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">OpenClaw의 중심에는 Gateway라는 개념이 있다. Gateway는 들어온 메시지를 적절한 세션과 에이전트 실행 환경에 연결한다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="WebChat과 Telegram의 요청을 Gateway와 에이전트 런타임을 통해 처리하는 구조" loading="lazy" src="assets/04-gateway.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">WebChat과 Telegram의 요청을 Gateway와 에이전트 런타임을 통해 처리하는 구조 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이 구조에서 모델은 어떤 행동을 할지 판단하고, 실행 환경은 실제 도구를 호출한다. Gateway는 요청이 적절한 곳으로 전달되도록 연결을 관리한다. 앞서 배웠던 하네스의 개념과 연결해 생각하니 각각의 구성 요소가 어떤 역할을 하는지 조금 더 이해할 수 있었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">OpenClaw로 어떤 일을 할 수 있을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">내가 진행하는 프로젝트에 적용한다고 가정하면 다음과 같은 방법을 생각해 볼 수 있다.</p>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">활용 분야</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">맡길 수 있는 작업</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">프로젝트 관리</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">개발 진행 상황과 남은 작업 정리</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">개발 업무</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">테스트 결과 확인 및 오류 보고</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">콘텐츠 제작</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">블로그 글감 수집 및 분류</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">개인 업무</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">정해진 시간에 일정이나 할 일 정리</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">모니터링</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">서비스 상태 확인 및 이상 발생 보고</td>
+</tr>
+</tbody>
+</table></div>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="매일 정해진 시간에 프로젝트 기록을 조회하고 Telegram으로 보고하는 활용 아이디어" loading="lazy" src="assets/04-schedule.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">매일 정해진 시간에 프로젝트 기록을 조회하고 Telegram으로 보고하는 활용 아이디어 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">아직 위 작업들을 OpenClaw에서 모두 구현해 본 것은 아니다. 다만 내가 반복적으로 수행하는 일과 OpenClaw의 기능을 연결해 보면 활용할 수 있는 상황이 조금씩 보인다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">AI에게 많은 권한을 주어도 괜찮을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI가 실제 업무를 수행할 수 있다는 것은 그만큼 잘못된 행동도 할 수 있다는 의미다. 파일을 읽는 것과 수정하는 것은 위험 수준이 다르고, 외부 메시지를 보내거나 명령을 실행하는 것은 또 다른 권한이다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="OpenClaw에서 채널, 도구, 외부 입력, 예약 작업의 권한 경계를 확인하는 방법" loading="lazy" src="assets/04-security.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">OpenClaw에서 채널, 도구, 외부 입력, 예약 작업의 권한 경계를 확인하는 방법 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">어떤 사용자의 요청을 받을지, 어떤 파일과 도구에 접근하도록 허용할지, 외부에서 들어오는 메시지와 자료를 어떻게 처리할지를 구분해야 한다. 예약 작업도 실행 범위와 기록, 중단 방법을 고려해야 한다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">OpenClaw를 배우며 든 생각</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">새로운 AI 도구를 접할 때마다 무엇이 가능한지에 관심을 가지게 된다. 하지만 이번 과정을 들으며 무엇이 가능한지만큼 무엇을 맡길 것인지가 중요하다는 생각이 들었다. 아무리 다양한 기능을 가진 AI 어시스턴트라도 내가 맡기려는 업무가 명확하지 않다면 활용하기 어려울 것이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">반대로 반복적으로 수행하는 일을 파악하고 필요한 권한과 도구를 연결할 수 있다면 AI를 단순한 대화 상대가 아니라 업무를 함께 수행하는 도구로 사용할 수 있을 것 같다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">공식 문서: <a href="https://docs.openclaw.ai/" style="color:#2458b8;text-decoration:underline;">OpenClaw Docs</a></p>
+
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2.4em 0 1.4em;"><div style="font-size:.9em;line-height:1.8;"><p style="margin:0 0 .5em;"><strong>학습 과정</strong> · 모두의연구소 AI 에이전트 3기</p><p style="margin:0 0 .5em;"><strong>참고 자료</strong> · AI Agent 파헤치기 — OpenClaw는 무엇이고 어디서 왔나</p><p style="margin:0 0 .5em;"><strong>그림 출처</strong> · 수강 교안 및 개인 실습 기록을 바탕으로 자체 재구성(AI 보조). 외부 사진 사용 없음.</p><p style="margin:0 0 .5em;" data-series-post="3">이전 글: 멀티 에이전트는 정말 더 효율적일까? AI에게 팀을 만들어 주면서 고민한 것</p><p style="margin:0 0 .5em;" data-series-post="5">다음 글: MCP와 Skill의 차이, AI에게 도구와 일하는 방법을 알려주는 것</p></div>
+</div>

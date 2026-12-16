@@ -1,0 +1,77 @@
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">모두의연구소 AI 에이전트 3기 &nbsp;·&nbsp; AI 에이전트 학습기 06 / 07</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모두의연구소 AI 에이전트 3기 과정을 들으며 배운 하네스를 실제 개발 프로젝트에 적용해 보았다. 결과부터 말하면 하네스를 구성하는 것 자체는 어렵지 않았다. <strong style="font-weight:750;">문제는 그렇게 구성한 하네스가 어마무시하게 많은 토큰을 사용한다는 것이었다.</strong></p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스를 배웠는데 어떻게 사용해야 할지 모르겠다</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">수업을 들으며 하네스가 무엇인지, 에이전트에게 어떻게 역할과 권한을 부여할 수 있는지, 여러 에이전트로 팀을 구성할 수 있다는 것을 배웠다. 그런데 배울수록 오히려 헷갈리는 부분이 생겼다.</p>
+<blockquote style="margin:1.35em 0;padding:16px 20px;background:#f1f5fc;border-left:4px solid #2458b8;color:#24374d;border-radius:0 8px 8px 0;">
+<p data-ke-size="size16" style="margin:0;line-height:1.85;">그래서 이걸 어떻게 응용해서 사용해야 하지?</p>
+</blockquote>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">기술의 개념과 기능을 배우는 것은 가능했지만, 실제로 어떤 상황에서 활용해야 하는지는 명확하게 와닿지 않았다. 결국 내가 무언가를 하고 있지 않다면 이런 기술들이 활용되지 않는 지식으로 남을 수도 있겠다는 생각이 들었다. 다행히 실제 프로젝트에 하네스를 적용하는 실습이 있었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">Claude에게 그냥 하네스를 만들어 달라고 했다</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">처음에는 굉장히 단순하게 요청했다.</p>
+<blockquote style="margin:1.35em 0;padding:16px 20px;background:#f1f5fc;border-left:4px solid #2458b8;color:#24374d;border-radius:0 8px 8px 0;">
+<p data-ke-size="size16" style="margin:0;line-height:1.85;">하네스 만들어줘.</p>
+</blockquote>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">Claude는 프로젝트에 필요한 역할과 작업 지침, 개발 절차, 검수 규칙 등을 구성했다. 설계, 백엔드, 프론트엔드, QA 등 역할도 나누고, 단계별로 작업을 진행하며 결과를 확인하는 구조도 만들어졌다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이렇게 하면 AI가 이전보다 체계적으로 작업할 수 있을 것 같았다. 그런데 실제로 사용해 보니 생각보다 토큰 사용량이 너무 많았다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스를 적용하면 왜 토큰 사용량이 많아질까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">Claude에게 하네스를 경량화해 달라고 요청하면서 기존 구조를 살펴보게 되었다. AI가 작업을 시작하기 위해 읽어야 하는 자료와 수행해야 하는 절차가 지나치게 많았다.</p>
+<ul style="margin:.7em 0 1.4em;padding-left:1.5em;line-height:1.9;">
+<li style="margin:.28em 0;">작업을 시작하기 전에 긴 PRD를 읽는다.</li>
+<li style="margin:.28em 0;">여러 지침과 Skill을 확인한다.</li>
+<li style="margin:.28em 0;">구현 작업을 수행한다.</li>
+<li style="margin:.28em 0;">결과를 검수하고 필요한 경우 다시 수정하고 검수한다.</li>
+</ul>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">각각의 과정만 놓고 보면 합리적이다. 요구사항을 확인해야 하고 구현 결과가 올바른지 검수하는 것도 필요하다. 그러나 작은 작업에도 긴 문서를 읽거나 이미 확인한 내용을 여러 차례 검수하면 많은 모델 입력과 출력이 발생할 수 있다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="긴 PRD와 여러 검수 절차를 반복하는 경량화 이전과 핵심 컨텍스트 중심 구조 비교" loading="lazy" src="assets/06-before-after.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">긴 PRD와 여러 검수 절차를 반복하는 경량화 이전과 핵심 컨텍스트 중심 구조 비교 · 출처: 본인 프로젝트의 하네스 작업 기록 및 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">기존 하네스를 어떻게 경량화했을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">경량화 과정에서는 불필요하게 복잡해진 구조를 줄이고, 작업에 필요한 정보 중심으로 컨텍스트를 구성하는 방향으로 수정했다. 기존 프로젝트 작업 기록을 기준으로 정리하면 다음과 같다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="Skill 8개에서 3개, 에이전트 4개 유지, CLAUDE.md 11줄 및 CONTEXT.md 37줄로 경량화한 구조" loading="lazy" src="assets/06-metrics.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">Skill 8개에서 3개, 에이전트 4개 유지, CLAUDE.md 11줄 및 CONTEXT.md 37줄로 경량화한 구조 · 출처: 본인 프로젝트의 하네스 작업 기록 및 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">항목</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">기존</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">경량화 이후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">Skill 개수</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">8개</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">3개</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">에이전트 구성</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">4개</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">4개 유지</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">작업 시작 시 문서</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">여러 지침과 긴 문서 참조</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">핵심 컨텍스트 중심</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">개발 및 검수</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">여러 세부 절차</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">통합된 개발·검증 절차</td>
+</tr>
+</tbody>
+</table></div>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="기존 Skill을 Orchestrator, Development, Verification 세 책임 영역으로 통합" loading="lazy" src="assets/06-skills.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">기존 Skill을 Orchestrator, Development, Verification 세 책임 영역으로 통합 · 출처: 본인 프로젝트의 하네스 작업 기록 및 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">기존의 Skill을 Orchestrator(작업 범위, 상태, 승인), Development(분석, 설계, 구현), Verification(테스트, 보안, 독립 검수) 세 가지로 통합했다. 핵심 지침을 담은 <code style="font-family:Consolas,Menlo,monospace;background:#edf2f7;color:#263e64;padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere;">CLAUDE.md</code>는 11줄, <code style="font-family:Consolas,Menlo,monospace;background:#edf2f7;color:#263e64;padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere;">harness/CONTEXT.md</code>는 37줄로 정리했다. 기존 상세 지침은 전부 삭제하지 않고 필요할 때 참고할 수 있도록 별도로 보관했다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">중요한 정보를 없애는 것이 아니라, 매번 읽을 필요가 없는 정보를 분리하는 방식이었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">경량화하면서 검수 기능도 제거했을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">그렇지는 않다. 하네스를 가볍게 만든다고 해서 필요한 테스트나 권한 통제까지 없애면 안 된다. 설계, 백엔드, 프론트엔드, QA의 네 가지 역할은 유지하고, 필요한 지침은 간결하게 구성하는 방향으로 수정했다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">실제로 토큰 사용량이 얼마나 줄었을까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">경량화 이후에는 반복적으로 읽는 자료와 절차가 줄어들었다. 다만 동일한 작업을 동일한 조건에서 실행하여 토큰 사용량의 전후 차이를 측정한 기록은 확보하지 못했다. Skill 개수가 62.5% 감소했다는 것은 구조적 변화이지 토큰이 62.5% 절약되었다는 뜻은 아니다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">앞으로는 작업당 입력 및 출력 토큰, 모델 호출 횟수, 완료까지 걸린 시간, 테스트 통과 여부, 수정 및 재검수 횟수 등을 함께 기록해 보고 싶다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">AI에게 맡기더라도 사람이 알아야 하는 것들이 있다</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이번 경험에서 가장 크게 느낀 부분이다. AI에게 하네스를 만들어 달라고 하면 만들어 준다. 경량화해 달라고 하면 경량화도 해준다. 그런데 내가 하네스가 무엇인지, 컨텍스트가 무엇인지, Skill이 어떤 역할을 하는지 모른다면 AI가 만들어 준 구조에서 무엇이 문제인지 판단하기 어렵다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">결국 사람이 AI를 잘 사용하려면 AI에 대해서도 잘 알아야 하고, AI가 사용하는 기술적인 언어와 작업 방식, 활용 노하우도 알아야겠다는 생각이 들었다. 그런 의미에서 이번 교육과정을 듣기를 잘했다는 생각이 들었다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">다음에는 어떻게 하네스를 설계할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">앞으로는 처음부터 복잡한 하네스를 만들어 달라고 요청하기보다 현재 겪고 있는 문제를 먼저 정의해 보려고 한다. 그 문제를 해결할 수 있는 최소한의 기능부터 적용한 뒤 실제로 개선되었는지 확인하고 싶다. 필요한 경우에만 에이전트나 Skill을 추가하는 방식이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하네스를 잘 만든다는 것은 많은 기능과 규칙을 넣는 것이 아니라 필요한 작업을 안정적이고 효율적으로 수행할 수 있도록 구성하는 것에 더 가까운 것 같다.</p>
+
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2.4em 0 1.4em;"><div style="font-size:.9em;line-height:1.8;"><p style="margin:0 0 .5em;"><strong>학습 과정</strong> · 모두의연구소 AI 에이전트 3기</p><p style="margin:0 0 .5em;"><strong>참고 자료</strong> · AI Agent 파헤치기 — 명세로 만드는 나만의 에이전트 하네스</p><p style="margin:0 0 .5em;"><strong>그림 출처</strong> · 수강 교안 및 개인 실습 기록을 바탕으로 자체 재구성(AI 보조). 외부 사진 사용 없음.</p><p style="margin:0 0 .5em;" data-series-post="5">이전 글: MCP와 Skill의 차이, AI에게 도구와 일하는 방법을 알려주는 것</p><p style="margin:0 0 .5em;" data-series-post="7">다음 글: 바이브코딩을 하는 내가 파이썬 기초를 배우는 이유</p></div>
+</div>

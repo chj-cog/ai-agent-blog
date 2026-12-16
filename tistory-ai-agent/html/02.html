@@ -1,0 +1,71 @@
+<div style="line-height:1.9;overflow-wrap:break-word;">
+<p style="font-size:.82em;font-weight:700;letter-spacing:.04em;color:#2458b8;margin:0 0 1.5em;">모두의연구소 AI 에이전트 3기 &nbsp;·&nbsp; AI 에이전트 학습기 02 / 07</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">모두의연구소 AI 에이전트 3기 과정을 들으며 하네스(Harness)에 대해 배우고 있다. 그런데 배우면 배울수록 오히려 더 헷갈리기 시작했다. <strong style="font-weight:750;">에이전트에게 역할과 권한을 부여하고 팀을 구성할 수 있다는 것은 알겠는데, 정작 이것을 어떻게 활용해야 하는지 명확하게 와닿지 않았다.</strong></p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스(Harness)란 무엇일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">현재 내가 이해한 하네스는 AI 모델이 실제 작업을 수행할 수 있도록 도구, 실행 규칙, 상태, 권한, 기록, 검증 절차 등을 연결하고 관리하는 실행 환경이다. AI 모델 자체와는 구분되는 개념이다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">AI가 어떤 파일을 수정해야 한다고 판단하더라도 그 판단만으로 내 컴퓨터의 파일이 변경되는 것은 아니다. 실제 파일을 수정하는 도구와 실행 권한이 필요하고, 수정이 끝난 뒤에는 결과가 올바른지 확인해야 한다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="요청과 상태, AI 모델, 도구 실행 및 관찰 결과를 연결하는 하네스 구조" loading="lazy" src="assets/02-loop.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">요청과 상태, AI 모델, 도구 실행 및 관찰 결과를 연결하는 하네스 구조 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이러한 실행 과정을 연결하고 관리하는 것이 하네스의 핵심이라고 이해했다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스는 에이전트에게 역할을 부여하는 것일까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">처음에는 하네스를 AI에게 역할을 부여하고 팀을 구성하는 개념에 가깝게 받아들였다. 설계 담당, 백엔드 개발 담당, 프론트엔드 개발 담당, 검수 담당 에이전트를 각각 구성하면 체계적으로 개발할 수 있을 것 같았다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">하지만 역할을 나누는 것은 하네스를 구성하는 여러 방법 중 하나였다. 에이전트가 하나뿐이어도 도구와 권한, 실행 결과, 종료 조건을 관리하는 하네스를 구성할 수 있다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스의 일곱 가지 기능</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">수업에서는 하네스를 다음 일곱 가지 기능으로 나누어 설명했다.</p>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="행동 포맷부터 평가 루프까지 하네스의 일곱 가지 기능" loading="lazy" src="assets/02-functions.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">행동 포맷부터 평가 루프까지 하네스의 일곱 가지 기능 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<div style="overflow-x:auto;margin:1.25em 0 1.7em;"><table style="border-collapse:collapse;width:100%;min-width:350px;margin:0;font-size:.94em;line-height:1.65;">
+<thead>
+<tr>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">기능</th>
+<th style="padding:12px 14px;background:#edf3fc;color:#203b6d;border:1px solid #d9e2ec;text-align:left;font-weight:700;">내가 이해한 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">행동 포맷</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">AI가 실행할 행동을 명확한 형식으로 표현한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">컨텍스트 관리</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">현재 작업에 필요한 정보를 관리한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">경험·스킬 축적</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">이전에 해결한 문제의 경험을 재사용한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">성찰</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">실패 원인을 확인하고 다음 행동을 개선한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">미니멀</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">불필요한 구성과 실행 부담을 줄인다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">권한·보안</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">실행 가능한 행동의 범위를 정한다.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">평가 루프</td>
+<td style="padding:11px 14px;border:1px solid #d9e2ec;vertical-align:top;">작업 결과가 올바른지 확인한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이렇게 정리하니 하네스는 단순히 AI에게 지시사항을 많이 제공하는 것과는 다르다는 것을 알 수 있었다. 어떤 작업을 수행하는 데 필요한 기능이 무엇인지 판단하고 구성하는 것에 가까웠다.</p>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">그런데 하네스를 어디에 사용해야 할까?</h2>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">내가 가장 고민했던 부분이다. 하네스가 무엇인지 설명할 수 있다고 해서 실제로 잘 활용할 수 있는 것은 아니었다. 역할을 부여할 수 있고, 작업 순서를 정할 수 있고, 검수도 할 수 있다. 그런데 내가 해결하려는 문제가 없다면 이런 지식은 어디에 사용해야 할까?</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">결국 내가 무언가를 만들거나 개선하려는 상황이 없다면 배운 내용이 활용되지 않는 지식으로 남을 수도 있겠다는 생각이 들었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">반대로 실제 프로젝트에서 다음과 같은 문제가 발생한다면 하네스를 적용할 이유가 생긴다.</p>
+<ul style="margin:.7em 0 1.4em;padding-left:1.5em;line-height:1.9;">
+<li style="margin:.28em 0;">AI가 수정하지 말아야 할 코드까지 수정한다.</li>
+<li style="margin:.28em 0;">작업 중 처음에 정한 요구사항을 잊어버린다.</li>
+<li style="margin:.28em 0;">테스트하지 않고 작업을 완료했다고 보고한다.</li>
+<li style="margin:.28em 0;">같은 오류를 반복해서 발생시킨다.</li>
+<li style="margin:.28em 0;">작은 작업에도 지나치게 많은 토큰을 사용한다.</li>
+</ul>
+<h2 data-ke-size="size26" style="font-size:1.46em;line-height:1.4;font-weight:750;color:#2458b8;margin:2.1em 0 .8em;padding:0 0 .4em;border-bottom:2px solid #d9e2ec;word-break:keep-all;">하네스를 배우며 달라진 생각</h2>
+<figure style="margin:1.65em 0 1.8em;text-align:center;"><img alt="학습 초기의 팀 구성 중심 이해와 적용 이후의 실행 환경 중심 이해 비교" loading="lazy" src="assets/02-understanding.png" style="display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #d9e2ec;box-sizing:border-box;" width="1200"/><figcaption style="font-size:.85em;line-height:1.65;color:#64748b;margin-top:9px;text-align:center;word-break:keep-all;">학습 초기의 팀 구성 중심 이해와 적용 이후의 실행 환경 중심 이해 비교 · 출처: 모두의연구소 AI 에이전트 3기 수강 교안 기반 자체 제작(AI 보조)</figcaption></figure>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">이전에는 AI가 일을 잘하도록 만드는 방법을 프롬프트를 잘 작성하는 것에서 주로 찾았다. 이제는 프롬프트뿐만 아니라 AI가 일하는 환경 자체를 설계하는 방법도 생각하게 되었다.</p>
+<p data-ke-size="size16" style="font-size:1em;line-height:1.9;margin:0 0 1.15em;overflow-wrap:break-word;word-break:keep-all;">아직 하네스를 어떤 상황에서 어떻게 구성해야 가장 효율적인지는 잘 모르겠다. 하지만 이론만으로 이해하기 어려웠던 부분은 실제 프로젝트에 적용하는 과정에서 조금씩 이해할 수 있었다. 그리고 그 과정에서 예상하지 못했던 문제도 경험했다. 바로 토큰 사용량이었다.</p>
+
+<hr style="border:0;border-top:1px solid #d9e2ec;margin:2.4em 0 1.4em;"><div style="font-size:.9em;line-height:1.8;"><p style="margin:0 0 .5em;"><strong>학습 과정</strong> · 모두의연구소 AI 에이전트 3기</p><p style="margin:0 0 .5em;"><strong>참고 자료</strong> · AI Agent 파헤치기 — 막힌 작업을 하네스 기능 질문으로 바꾸기</p><p style="margin:0 0 .5em;"><strong>그림 출처</strong> · 수강 교안 및 개인 실습 기록을 바탕으로 자체 재구성(AI 보조). 외부 사진 사용 없음.</p><p style="margin:0 0 .5em;" data-series-post="1">이전 글: AI 자동화, 워크플로, 에이전트의 차이는 무엇일까?</p><p style="margin:0 0 .5em;" data-series-post="3">다음 글: 멀티 에이전트는 정말 더 효율적일까? AI에게 팀을 만들어 주면서 고민한 것</p></div>
+</div>
